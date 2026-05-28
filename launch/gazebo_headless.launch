@@ -1,0 +1,21 @@
+<launch>
+  <param name="robot_description"
+         command="$(find xacro)/xacro --inorder $(find my_ackermann_bot)/urdf/my_ackermann_bot.xacro"/>
+
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="$(find my_ackermann_bot)/worlds/my_world.world"/>
+    <arg name="paused" value="false"/>
+    <arg name="use_sim_time" value="true"/>
+    <arg name="gui" value="false"/>
+  </include>
+
+  <node name="spawn_urdf"
+        pkg="gazebo_ros"
+        type="spawn_model"
+        output="screen"
+        args="-urdf -param robot_description -model my_ackermann_bot -x 0 -y 0 -z 0.3"/>
+
+  <node name="robot_state_publisher"
+        pkg="robot_state_publisher"
+        type="robot_state_publisher"/>
+</launch>

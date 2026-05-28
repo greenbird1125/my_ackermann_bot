@@ -1,0 +1,7 @@
+port: /dev/ttyUSB0
+baud: 115200
+rate: 20
+sync_write: True
+read_rate: 20
+write_rate: 20
+joints: {}

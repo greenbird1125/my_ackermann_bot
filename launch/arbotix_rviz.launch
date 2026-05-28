@@ -1,0 +1,30 @@
+<launch>
+  <param name="robot_description"
+         command="$(find xacro)/xacro --inorder $(find my_ackermann_bot)/urdf/my_ackermann_bot.xacro"/>
+
+  <node name="arbotix"
+        pkg="arbotix_python"
+        type="arbotix_driver"
+        output="screen">
+    <rosparam file="$(find my_ackermann_bot)/config/arbotix.yaml" command="load"/>
+    <param name="sim" value="true"/>
+  </node>
+
+  <node name="arbotix_ackermann_bridge"
+        pkg="my_ackermann_bot"
+        type="arbotix_ackermann_bridge.py"
+        output="screen"/>
+
+  <node name="robot_state_publisher"
+        pkg="robot_state_publisher"
+        type="robot_state_publisher"/>
+
+  <node name="fake_camera"
+        pkg="my_ackermann_bot"
+        type="fake_camera.py"
+        output="screen"/>
+
+  <node name="rviz"
+        pkg="rviz"
+        type="rviz"/>
+</launch>
